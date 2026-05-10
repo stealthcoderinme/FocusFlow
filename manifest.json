@@ -1,0 +1,130 @@
+{
+  "manifest_version": 3,
+  "name": "FocusFlow — Autopilot Study Enhancer",
+  "version": "2.0.0",
+  "description": "Accessibility-first autopilot for educational video platforms. Auto-skips readings, quizzes & resources. Runs end-to-end, muted & undetectable.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "webNavigation",
+    "tabs",
+    "alarms",
+    "offscreen"
+  ],
+
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://*.vimeo.com/*",
+    "https://*.coursera.org/*",
+    "https://*.udemy.com/*",
+    "https://*.edx.org/*",
+    "https://*.pluralsight.com/*",
+    "https://*.linkedin.com/learning/*",
+    "https://*.skillshare.com/*",
+    "https://*/*"
+  ],
+
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "FocusFlow",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["content/stealth-page.js", "content/stealth-worker.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "js": [
+        "utils/browser-polyfill.js",
+        "utils/namespace.js",
+        "utils/storage.js",
+        "utils/aria-helper.js",
+        "utils/keyboard-manager.js",
+        "utils/volume-normalizer.js",
+        "utils/chapter-extractor.js",
+        "utils/dwell-click.js",
+        "utils/humanize.js",
+        "adapters/base-adapter.js",
+        "adapters/generic-adapter.js",
+        "adapters/youtube-adapter.js",
+        "adapters/vimeo-adapter.js",
+        "adapters/udemy-adapter.js",
+        "adapters/coursera-adapter.js",
+        "content/visual-cues.js",
+        "content/visibility-handler.js",
+        "content/pomodoro-nudge.js",
+        "content/ipar.js",
+        "content/stealth-injector.js",
+        "content/anti-pause.js",
+        "content/autopilot.js",
+        "content/playback-controller.js",
+        "content/content-script.js"
+      ],
+      "css": ["content/styles.css"]
+    }
+  ],
+
+  "commands": {
+    "toggle-play": {
+      "suggested_key": { "default": "Alt+Space" },
+      "description": "Toggle play/pause"
+    },
+    "speed-up": {
+      "suggested_key": { "default": "Alt+Period" },
+      "description": "Increase playback speed by 0.25x"
+    },
+    "speed-down": {
+      "suggested_key": { "default": "Alt+Comma" },
+      "description": "Decrease playback speed by 0.25x"
+    },
+    "next-video": {
+      "suggested_key": { "default": "Alt+Shift+N" },
+      "description": "Skip to next video in playlist"
+    },
+    "toggle-autopilot": {
+      "description": "Toggle autopilot mode (assign a key in browser shortcuts)"
+    },
+    "toggle-distraction-free": {
+      "description": "Toggle distraction-free mode"
+    }
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "focusflow@ankitjha67.dev",
+      "strict_min_version": "115.0"
+    }
+  }
+}

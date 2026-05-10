@@ -1,0 +1,308 @@
+/* FocusFlow — content script styles.
+ *
+ * Scoped to the .ff-cue overlay and the .ff-distraction-free body class.
+ * We avoid styling anything else on the host page so we don't conflict with
+ * platform CSS or other extensions.
+ */
+
+.ff-cue {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  padding: 8px 14px;
+  background: rgba(20, 20, 24, 0.86);
+  color: #f5f5f7;
+  font: 600 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 2147483647; /* on top of every player */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.ff-cue.ff-cue-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ff-cue[data-variant="speed"] {
+  background: rgba(35, 80, 200, 0.88);
+}
+
+.ff-cue[data-variant="autonext"] {
+  background: rgba(180, 105, 20, 0.88);
+}
+
+.ff-cue[data-variant="ad"] {
+  background: rgba(140, 50, 50, 0.88);
+}
+
+.ff-cue[data-variant="autopilot"] {
+  background: rgba(40, 160, 90, 0.90);
+}
+
+/* Distraction-free baseline.
+ *
+ * Adapter-specific hide rules are injected dynamically as a separate <style>
+ * (#ff-distraction-style) by PlaybackController. This block only contains
+ * platform-agnostic adjustments — most importantly, we widen the YouTube
+ * player column when the right rail is hidden so the video doesn't sit
+ * awkwardly against empty space.
+ */
+
+.ff-distraction-free ytd-watch-flexy[fixed-panels] #primary,
+.ff-distraction-free ytd-watch-flexy #primary {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Pomodoro break overlay.
+ *
+ * Full-page dimming layer with a centered card. We deliberately make this
+ * VISIBLE and explicit — the user opted in, the overlay tells them what's
+ * happening, and they dismiss it manually. No auto-close timer.
+ */
+#ff-pomodoro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: rgba(8, 10, 14, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: ff-pomodoro-fade 220ms ease-out;
+}
+
+@keyframes ff-pomodoro-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-card {
+  width: min(440px, calc(100vw - 48px));
+  background: #14161c;
+  color: #e8eaf0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 28px 28px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-icon {
+  font-size: 36px;
+  line-height: 1;
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-body {
+  margin: 0 0 22px;
+  color: #b9bdc9;
+  font-size: 13.5px;
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-btn-primary {
+  background: #5d8eff;
+  color: #fff;
+}
+#ff-pomodoro-overlay .ff-pomodoro-btn-primary:hover {
+  background: #6f9bff;
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-btn-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e8eaf0;
+}
+#ff-pomodoro-overlay .ff-pomodoro-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+#ff-pomodoro-overlay .ff-pomodoro-btn-tertiary {
+  background: transparent;
+  color: #8a8f9c;
+  font-weight: 500;
+  font-size: 12.5px;
+  padding: 6px;
+}
+#ff-pomodoro-overlay .ff-pomodoro-btn-tertiary:hover {
+  color: #b9bdc9;
+}
+
+/* IPAR — Player-paused-by-site overlay.
+ *
+ * Same visual language as the Pomodoro overlay so the user has a consistent
+ * "FocusFlow needs your attention" pattern. Buttons meet WCAG 2.5.5 (44x44).
+ */
+#ff-ipar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: rgba(8, 10, 14, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: ff-ipar-fade 200ms ease-out;
+}
+
+@keyframes ff-ipar-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#ff-ipar-overlay .ff-ipar-card {
+  width: min(420px, calc(100vw - 48px));
+  background: #14161c;
+  color: #e8eaf0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 24px 24px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+#ff-ipar-overlay .ff-ipar-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#ff-ipar-overlay .ff-ipar-body {
+  margin: 0 0 18px;
+  color: #b9bdc9;
+  font-size: 13.5px;
+}
+
+#ff-ipar-overlay .ff-ipar-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+#ff-ipar-overlay .ff-ipar-btn {
+  /* WCAG 2.5.5: 44x44 minimum hit target */
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative; /* anchor for dwell ring */
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+#ff-ipar-overlay .ff-ipar-btn-primary {
+  background: #5d8eff;
+  color: #fff;
+}
+#ff-ipar-overlay .ff-ipar-btn-primary:hover,
+#ff-ipar-overlay .ff-ipar-btn-primary:focus-visible {
+  background: #6f9bff;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#ff-ipar-overlay .ff-ipar-btn-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e8eaf0;
+}
+#ff-ipar-overlay .ff-ipar-btn-secondary:hover,
+#ff-ipar-overlay .ff-ipar-btn-secondary:focus-visible {
+  border-color: rgba(255, 255, 255, 0.36);
+  outline: 2px solid #5d8eff;
+  outline-offset: 2px;
+}
+
+/* Pomodoro overlay buttons — bump to WCAG-compliant hit targets. */
+#ff-pomodoro-overlay .ff-pomodoro-btn {
+  min-height: 44px;
+  position: relative; /* anchor for dwell ring */
+}
+
+/* Dwell-click progress ring.
+ *
+ * A circular SVG-equivalent built from a ::before pseudo via a span. We use
+ * a conic-gradient that animates from 0 to 360deg over the configured
+ * duration. Reduced-motion users get a simple opacity pulse instead.
+ */
+.ff-dwell-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      rgba(93, 142, 255, 0.85) var(--ff-dwell-progress, 0%),
+      rgba(255, 255, 255, 0.08) 0
+    );
+  -webkit-mask:
+    radial-gradient(circle, transparent 64%, black 66%);
+          mask:
+    radial-gradient(circle, transparent 64%, black 66%);
+  animation: ff-dwell-fill var(--ff-dwell-duration, 500ms) linear forwards;
+}
+
+@property --ff-dwell-progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes ff-dwell-fill {
+  from { --ff-dwell-progress: 0%; }
+  to   { --ff-dwell-progress: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* For users who set prefers-reduced-motion, fall back to a non-animated
+   * armed state — the JS still fires after the dwell duration. */
+  .ff-dwell-ring { display: none; }
+  .ff-dwell-armed {
+    box-shadow: 0 0 0 2px #5d8eff;
+  }
+  #ff-ipar-overlay,
+  #ff-pomodoro-overlay {
+    animation: none;
+  }
+}

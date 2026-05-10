@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FocusFlow · Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="ff-options">
+    <header class="ff-options__header">
+      <div class="ff-brand">
+        <span class="ff-brand__mark" aria-hidden="true"></span>
+        <span class="ff-brand__name">FocusFlow Settings</span>
+      </div>
+      <p class="ff-options__sub">Configure jump intervals, keyboard shortcuts, and per-site selectors.</p>
+    </header>
+
+    <section class="ff-card">
+      <h2>Playback intervals</h2>
+      <div class="ff-row">
+        <label for="opt-back">Backward jump (seconds)</label>
+        <input type="number" id="opt-back" min="1" max="300" step="1" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-forward">Forward jump (seconds)</label>
+        <input type="number" id="opt-forward" min="1" max="300" step="1" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-step">Speed step (×)</label>
+        <input type="number" id="opt-step" min="0.05" max="1" step="0.05" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-autonext-delay">Auto-Next delay (seconds)</label>
+        <input type="number" id="opt-autonext-delay" min="0" max="30" step="1" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-target-loudness">Volume normalization target (dB)</label>
+        <input type="number" id="opt-target-loudness" min="-30" max="-6" step="1" />
+      </div>
+    </section>
+
+    <section class="ff-card">
+      <h2>Focus &amp; accessibility</h2>
+      <p class="ff-help">
+        Optional aids for staying on task and managing repeated keystrokes. None
+        of these auto-resume playback — when something pauses your video, you
+        decide when to press play again.
+      </p>
+
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-pause-on-hidden">Pause when this tab is hidden</label>
+        <input type="checkbox" id="opt-pause-on-hidden" />
+      </div>
+      <p class="ff-help ff-help--small">
+        Switch tabs and the video pauses immediately. On return it stays paused
+        — you press play.
+      </p>
+
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-pomodoro-enabled">Pomodoro break reminder</label>
+        <input type="checkbox" id="opt-pomodoro-enabled" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-pomodoro-interval">Study interval (minutes)</label>
+        <input type="number" id="opt-pomodoro-interval" min="1" max="180" step="1" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-pomodoro-break">Suggested break length (minutes)</label>
+        <input type="number" id="opt-pomodoro-break" min="1" max="60" step="1" />
+      </div>
+      <p class="ff-help ff-help--small">
+        After the study interval of active playback, the video pauses and an
+        overlay suggests a break. You dismiss the overlay when ready; nothing
+        resumes on its own.
+      </p>
+
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-ipar-enabled">Show "Resume" prompt when site pauses unexpectedly</label>
+        <input type="checkbox" id="opt-ipar-enabled" />
+      </div>
+      <p class="ff-help ff-help--small">
+        When the site pauses the video without you pressing pause, a prompt
+        appears with a Resume button. Helpful for LMS platforms that pause
+        aggressively. Press the button (or use dwell-click below) to continue.
+      </p>
+
+      <div class="ff-row">
+        <label for="opt-dwell-ms">Dwell-click duration (ms, 0 to disable)</label>
+        <input type="number" id="opt-dwell-ms" min="0" max="2000" step="50" />
+      </div>
+      <p class="ff-help ff-help--small">
+        Hover over a FocusFlow button (in the popup or the Resume / break
+        overlays) for this many milliseconds to trigger it without clicking.
+        Helpful if precise clicking is difficult. Suggested range: 400–800 ms.
+        Only affects FocusFlow's own buttons — never the host page.
+      </p>
+
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-show-cues">Show on-screen cues for speed and mode changes</label>
+        <input type="checkbox" id="opt-show-cues" />
+      </div>
+      <p class="ff-help ff-help--small">
+        The small toast that flashes near the bottom of the player when speed
+        or modes change. Screen-reader announcements happen regardless.
+      </p>
+
+      <div class="ff-row">
+        <label for="opt-keyboard-debounce">Keyboard shortcut debounce (ms)</label>
+        <input type="number" id="opt-keyboard-debounce" min="0" max="2000" step="50" />
+      </div>
+      <p class="ff-help ff-help--small">
+        Minimum gap between firing the same shortcut twice. Helpful for sticky
+        keys or motor tremor. Set to 0 to disable. Different shortcuts pressed
+        in sequence are unaffected.
+      </p>
+    </section>
+
+    <section class="ff-card">
+      <h2>Autopilot</h2>
+      <p class="ff-help">
+        End-to-end course completion engine. Automatically skips readings, quizzes,
+        and resource pages. Runs muted and undetectable, even when you switch tabs.
+      </p>
+
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-autopilot-enabled">Enable autopilot by default</label>
+        <input type="checkbox" id="opt-autopilot-enabled" />
+      </div>
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-autopilot-mute">Mute during autopilot</label>
+        <input type="checkbox" id="opt-autopilot-mute" />
+      </div>
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-autopilot-skip-quiz">Skip quizzes automatically</label>
+        <input type="checkbox" id="opt-autopilot-skip-quiz" />
+      </div>
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-autopilot-mark-reading">Mark readings as complete</label>
+        <input type="checkbox" id="opt-autopilot-mark-reading" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-autopilot-min-delay">Min delay between actions (ms)</label>
+        <input type="number" id="opt-autopilot-min-delay" min="200" max="5000" step="100" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-autopilot-max-delay">Max delay between actions (ms)</label>
+        <input type="number" id="opt-autopilot-max-delay" min="500" max="10000" step="100" />
+      </div>
+      <div class="ff-row ff-row--toggle">
+        <label for="opt-keepalive">Keep-alive (prevent tab throttling)</label>
+        <input type="checkbox" id="opt-keepalive" />
+      </div>
+      <p class="ff-help ff-help--small">
+        Uses a silent audio context and background alarms to prevent the browser
+        from throttling timers when the tab is hidden. Required for tab-away resilience.
+      </p>
+    </section>
+
+    <section class="ff-card">
+      <h2>Browser-level keyboard shortcuts</h2>
+      <p class="ff-help">
+        These shortcuts work even when the page isn't focused, but must be edited
+        in the browser's extension shortcuts page.
+      </p>
+      <button class="ff-btn" id="open-browser-shortcuts">Open browser shortcuts page</button>
+    </section>
+
+    <section class="ff-card">
+      <h2>Page-level keyboard shortcuts</h2>
+      <p class="ff-help">
+        Active when the video page has focus. Type a key combo into the field, then
+        save. Use modifiers like <code>shift+</code>, <code>alt+</code>, <code>ctrl+</code>.
+      </p>
+      <div class="ff-row" data-action="speed-up">
+        <label>Speed up</label>
+        <input type="text" data-binding="speed-up" placeholder="e.g. shift+>" />
+      </div>
+      <div class="ff-row" data-action="speed-down">
+        <label>Speed down</label>
+        <input type="text" data-binding="speed-down" placeholder="e.g. shift+<" />
+      </div>
+      <div class="ff-row" data-action="jump-back">
+        <label>Jump back</label>
+        <input type="text" data-binding="jump-back" placeholder="e.g. j" />
+      </div>
+      <div class="ff-row" data-action="jump-forward">
+        <label>Jump forward</label>
+        <input type="text" data-binding="jump-forward" placeholder="e.g. l" />
+      </div>
+      <div class="ff-row" data-action="next-video">
+        <label>Next video</label>
+        <input type="text" data-binding="next-video" placeholder="e.g. n" />
+      </div>
+      <div class="ff-row" data-action="toggle-distraction-free">
+        <label>Toggle distraction-free</label>
+        <input type="text" data-binding="toggle-distraction-free" placeholder="e.g. d" />
+      </div>
+      <div class="ff-row" data-action="toggle-mute-ads">
+        <label>Toggle mute ads</label>
+        <input type="text" data-binding="toggle-mute-ads" placeholder="e.g. m" />
+      </div>
+    </section>
+
+    <section class="ff-card">
+      <h2>Per-site selectors</h2>
+      <p class="ff-help">
+        Add CSS selectors for sites that aren't natively supported. Leave fields
+        blank to fall back to FocusFlow's heuristics.
+      </p>
+      <div class="ff-row">
+        <label for="opt-host">Host</label>
+        <input type="text" id="opt-host" placeholder="e.g. coursera.org" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-video-sel">Video selector</label>
+        <input type="text" id="opt-video-sel" placeholder="e.g. video.vjs-tech" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-next-sel">Next button selector</label>
+        <input type="text" id="opt-next-sel" placeholder="e.g. button[data-test='next-item']" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-prev-sel">Previous button selector</label>
+        <input type="text" id="opt-prev-sel" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-ad-sel">Ad indicator selector</label>
+        <input type="text" id="opt-ad-sel" />
+      </div>
+      <div class="ff-row">
+        <label for="opt-distraction-sel">Distraction selectors (comma-separated)</label>
+        <input type="text" id="opt-distraction-sel" placeholder="e.g. .sidebar, #comments, .recommendations" />
+      </div>
+      <div class="ff-row ff-row--actions">
+        <button class="ff-btn ff-btn--secondary" id="load-host">Load existing config</button>
+        <button class="ff-btn" id="save-host">Save host config</button>
+      </div>
+      <div class="ff-toast" id="opts-toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="ff-options__footer">
+      <button class="ff-btn ff-btn--secondary" id="reset-all">Reset all settings</button>
+      <span class="ff-version">v2.0.0</span>
+    </footer>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
